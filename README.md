@@ -8,17 +8,18 @@ Use Node.js 24. Run `npm ci`, then `npm run dev`. For a production check run `np
 
 ## Add a project
 
-Add an object to the projects array in `src/projects.ts`. Put the projects you want visitors to see first at the top. Each URL must be unique. For example,
+Edit `src/projects.ts`. Use `hosted` for live sites or `projects` for repositories. The URL must be unique. Place screenshots in `public/projects/` and list each filename with its alternative text. The first image also appears in the project selector.
 
     {
-      name: 'New project',
-      description: 'What it does and why I built it.',
-      tags: ['React', 'TypeScript'],
-      url: 'https://example.com/',
-      live: true
+      name: "Project name",
+      description: "What it does.",
+      tags: ["React"],
+      url: "https://example.com/",
+      category: "Live",
+      images: [["project.png", "Description of the screen"]],
     },
 
-Use live: true for Live projects. Omit live for GitHub projects. Both sections paginate independently. A default illustration is generated when art is omitted. Add new artwork in src/Artwork.tsx. The grid adapts between one and three columns. Pagination is automatic every six entries. The list is curated locally and does not query GitHub.
+Repository categories are Web, Games and Systems. The list is local and does not call GitHub at runtime. The two live previews were captured from the sites. Travel Planner was captured from a local run. Other images come from the linked repositories and their READMEs.
 
 ## GitHub Pages
 

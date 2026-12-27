@@ -37,7 +37,6 @@ b,
 header,
 nav,
 footer,
-.pager,
 .heading,
 .role {
   display: flex;
@@ -179,67 +178,10 @@ h2 {
   line-height: 1.15;
   outline: none;
 }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 50px 24px;
-  margin-top: 32px;
-}
-.project {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 14px;
-  overflow-wrap: anywhere;
-}
-.frame {
-  width: 100%;
-  overflow: hidden;
-  border-radius: 16px;
-}
-.cover {
-  display: block;
-  width: 100%;
-  transition: transform 0.35s;
-}
-.project:hover .cover {
-  transform: scale(1.055);
-}
-.moon {
-  background: #15233d;
-  color: #ddbc7c;
-}
-.record {
-  background: #c4b5eb;
-}
-.fruit {
-  background: #c4dba4;
-}
-.generic {
-  background: #efac80;
-  color: #252422;
-}
-.project:nth-child(3n + 2) .generic {
-  background: #acd1dc;
-}
-.project:nth-child(3n) .generic {
-  background: #e8c1cd;
-}
 h3 {
   font-size: 23px;
   font-weight: 750;
   letter-spacing: -0.04em;
-}
-.project h3 {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  margin-top: 5px;
-}
-.project h3 svg {
-  width: 23px;
-  height: 23px;
 }
 .tags {
   margin-top: auto;
@@ -255,11 +197,6 @@ h3 {
 }
 b {
   font-size: 14px;
-}
-.pager {
-  justify-content: center;
-  margin-top: 46px;
-  gap: 20px;
 }
 article {
   display: grid;
@@ -308,9 +245,6 @@ footer {
   .primary {
     padding: 14px;
     gap: 8px;
-  }
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 800px) {
@@ -362,7 +296,6 @@ footer {
   nav.open {
     display: flex;
   }
-  .grid,
   article {
     grid-template-columns: minmax(0, 1fr);
     gap: 34px;
@@ -407,35 +340,6 @@ footer {
   }
   * {
     transition: none !important;
-  }
-}
-@media (min-width: 651px) {
-  .featured {
-    display: block;
-  }
-  .featured .project {
-    display: grid;
-    grid-template-columns: 45% 1fr;
-    grid-template-rows: 1fr auto auto 1fr;
-    column-gap: 5%;
-    align-items: center;
-  }
-  .featured .frame {
-    grid-row: 1/5;
-  }
-  .featured h3 {
-    align-self: end;
-    font-size: clamp(24px, 3vw, 40px);
-  }
-  .featured b {
-    align-self: start;
-    margin-top: 8px;
-  }
-  .featured p {
-    max-width: 480px;
-  }
-  .featured .tags {
-    margin: 0;
   }
 }
 @media (max-width: 390px) {

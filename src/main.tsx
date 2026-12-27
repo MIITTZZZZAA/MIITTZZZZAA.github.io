@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Sun,
@@ -6,15 +6,13 @@ import {
   ArrowDown,
   ArrowUpRight,
   ArrowUp,
-  ArrowLeft,
-  ArrowRight,
   Menu,
   X,
 } from "lucide-react";
 import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/500.css";
-import { projects, github, linkedin } from "./projects";
-import { Artwork } from "./Artwork";
+import { github, linkedin } from "./projects";
+import { Projects } from "./Showcase";
 import { Watch } from "./Watch";
 import "./style.css";
 
@@ -29,76 +27,6 @@ function Socials() {
         LinkedIn <ArrowUpRight />
       </a>
     </div>
-  );
-}
-function Projects({ live = false }: { live?: boolean }) {
-  const list = projects.filter((p) => Boolean(p.live) === live);
-  const [page, setPage] = useState(0);
-  const heading = useRef<HTMLHeadingElement>(null);
-  const size = 6,
-    count = Math.ceil(list.length / size);
-  function go(to: number) {
-    setPage(to);
-    heading.current?.focus({ preventScroll: true });
-    heading.current?.scrollIntoView();
-  }
-  return (
-    <section id={live ? "projects" : "github-projects"}>
-      <div className="heading">
-        <h2 ref={heading} tabIndex={-1}>
-          {live ? "Live projects" : "GitHub projects"}
-          <span>.</span>
-        </h2>
-        {!live && (
-          <a href={github}>
-            View GitHub <ArrowUpRight />
-          </a>
-        )}
-      </div>
-      <div className={list.length === 1 ? "grid featured" : "grid"}>
-        {list.slice(page * size, (page + 1) * size).map((p) => (
-          <a className="project" key={p.url} href={p.url}>
-            <div className="frame">
-              <Artwork {...p} />
-            </div>
-            <h3>
-              {p.name}
-              <ArrowUpRight />
-            </h3>
-            <p>{p.description}</p>
-            <div className="tags">
-              {p.tags.map((t) => (
-                <small key={t}>{t}</small>
-              ))}
-            </div>
-            <b>
-              {p.live ? "Visit site" : "View code"} <ArrowRight />
-            </b>
-          </a>
-        ))}
-      </div>
-      {count > 1 && (
-        <div className="pager">
-          <button
-            disabled={!page}
-            onClick={() => go(page - 1)}
-            aria-label="Previous projects"
-          >
-            <ArrowLeft />
-          </button>
-          <small aria-live="polite">
-            Page {page + 1} of {count}
-          </small>
-          <button
-            disabled={page === count - 1}
-            onClick={() => go(page + 1)}
-            aria-label="Next projects"
-          >
-            <ArrowRight />
-          </button>
-        </div>
-      )}
-    </section>
   );
 }
 function App() {
@@ -168,7 +96,6 @@ function App() {
           </div>
           <Watch />
         </div>
-        <Projects live />
         <Projects />
         <section id="experience">
           <h2>
@@ -182,14 +109,24 @@ function App() {
             <div>
               <h3>Associate Software Engineer</h3>
               <p>
-                I led an AngularJS-to-React migration, designed the frontend
-                architecture and wrote most of the new application. I also built
-                a GraphQL mock server so the team could develop and test
-                features independently of backend releases.
+                I was one of three engineers who started working on a large-scale
+                React monorepo built with Nx. As the project evolved and the team
+                grew, I took ownership of key frontend technical decisions,
+                defining architectural patterns, development standards and
+                implementation strategies.
               </p>
               <p>
-                One of my favorite parts of the job has been mentoring three
-                developers through their first frontend projects.
+                I led the migration of a legacy AngularJS application to React,
+                from understanding and documenting complex business logic to
+                designing the frontend architecture and implementing most of the
+                application.
+              </p>
+              <p>
+                Beyond feature development, I worked on improving code quality,
+                maintaining shared libraries and resolving integration issues
+                across the monorepo. I also mentored junior developers with no
+                previous frontend experience, helping them become independent
+                contributors.
               </p>
             </div>
           </article>
@@ -201,10 +138,22 @@ function App() {
             <div>
               <h3>Analyst Software Engineer</h3>
               <p>
-                I built reusable Angular components during a large application
-                migration, brought unit test coverage above 80% and coordinated
-                production releases. A six-month rotation also gave me hands-on
-                experience with SQL, Spring Boot and test automation.
+                I played a key role in migrating a large-scale legacy application
+                to Angular, contributing to architectural decisions and
+                establishing reusable components and development patterns across
+                the application.
+              </p>
+              <p>
+                I worked closely with business stakeholders to translate complex
+                requirements into frontend solutions, while independently
+                maintaining and enhancing multiple applications and modules.
+              </p>
+              <p>
+                Alongside development, I took responsibility for improving test
+                coverage, reducing technical debt and coordinating production
+                releases as Release Master. A cross-functional rotation also gave
+                me hands-on experience with backend development, databases and
+                test automation.
               </p>
             </div>
           </article>
